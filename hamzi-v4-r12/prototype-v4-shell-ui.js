@@ -126,7 +126,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     const items=accounts.map(({account,value,color})=>{
       const amount=homeShown(value);
       return '<button type="button" class="home-account" data-action="account" data-id="'+esc(account.id)+'">'+
-        '<span class="pl-n"><i aria-hidden="true" style="background:'+color+'"></i>'+esc(account.name)+'</span>'+
+        '<span class="pl-n"><i aria-hidden="true" style="background:'+color+'"></i><span class="home-account-name">'+esc(account.name)+'</span></span>'+
         '<span class="'+sizeClass(amount,'pl-a')+'">'+amount+'</span></button>';
     }).join('');
     return '<section class="card mystic-allocation" aria-label="Рахунки">'+bar+'<div class="two">'+items+'</div></section>';
@@ -1592,7 +1592,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     if(type==='account-create'){
       const accountType=val('a-type');
       const name=val('a-name').trim().replace(/\s+/g,' ')||names[accountType];
-
+      
       const balances=initialBalances();
       const id='a'+(store.sequence+1);
       commit({type:'account-create',accountData:{id,name,type:accountType,color:(store.sequence%4)+1,appearance:appearanceValue('a'),balances,checked:store.date}},
@@ -1809,3 +1809,4 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
   } catch (_) {}
   render();
 })();
+

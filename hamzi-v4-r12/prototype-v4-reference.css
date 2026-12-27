@@ -623,12 +623,12 @@ body[data-art="mystic"][data-look="b"] .hamzi-header .curctl .menu {background:v
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {justify-content:center;min-height:24px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding-top:8px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.sub {margin-top:3px;text-align:center;}
+/* Separate name and amount rows keep both columns aligned. */
 .home-account {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:2px 6px;
-  flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:center;
+  gap:2px;
   min-width:0;
   min-height:44px;
   padding:3px 0;
@@ -637,10 +637,20 @@ body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero
   background:none;
   text-align:left;
 }
-.home-account .pl-a {margin:0 0 0 auto;font-variant-numeric:tabular-nums;}
-body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 10px;}
-body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-n {overflow-wrap:anywhere;}
-body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {margin:0 0 0 auto;}
+.home-account .pl-n {min-width:0;}
+.home-account-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-account .pl-a {margin:0;font-variant-numeric:tabular-nums;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 14px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-n {
+  font-size:var(--hamzi-detail-size);
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {
+  margin:0;
+  text-align:left;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
 #view.balances-hidden :is(.chart,.trk,.hamzi-overview .bar,.hamzi-overview .warn,[data-form="expense-plan"]) {visibility:hidden;}
 body[data-art="mystic"][data-look="b"] #view:has(.hamzi-header) {
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);
@@ -652,15 +662,6 @@ body[data-art="mystic"][data-look="b"] #view:has(.hamzi-header) {
 body[data-art="mystic"][data-look="b"] #view.balances-hidden .total {
   font-size:var(--hamzi-title-size);
 }
-@media(max-width:370px) {
-  body[data-art="mystic"][data-look="b"] .mystic-home .home-account {
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    align-content:center;
-  }
-  body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {justify-self:end;}
-}
-
 /* Slide away on scroll down without changing the scroll layout. */
 .hamzi-header {transition:transform 180ms ease-out;}
 .hamzi-header.header-slid-away {
