@@ -1,7 +1,7 @@
 'use strict';
 
 /* Cache the assets used by v4. Financial data stays in browser storage. */
-const cacheName = 'hamzi-v4-pages-9';
+const cacheName = 'hamzi-v4-pages-10';
 const files = [
   'index.html', 'prototype-v4.html',
   'prototype-v4-compact.css', 'prototype-v4-mystic.css', 'prototype-v4-reference.css',
@@ -11,7 +11,7 @@ const files = [
   'prototype-v4-mystic.js', 'home-layout.js', 'home-metrics.js',
   'icons/catalog.js', 'icons/imported-catalog.js', 'icons/component.js', 'icons/appearance.js',
   'icons/editor.js', 'prototype-v3-onest-400.ttf', 'prototype-v3-onest-500.ttf',
-  'prototype-v3-onest-600.ttf'
+  'prototype-v3-onest-600.ttf', 'mascots/hamzi-mark.png'
 ];
 const scope = self.registration.scope;
 const paths = new Set(files.map(file => new URL(file, scope).pathname));

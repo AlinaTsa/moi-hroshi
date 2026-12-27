@@ -112,11 +112,25 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     return [...new Set(p.accounts.filter(a=>!a.archived&&!a.deleted).flatMap(a=>Object.keys(a.balances)))];
   }
   function sizeClass(text,base) { return base+(String(text).length>11?' sm':''); }
-  function allocation() {
-    const groups=[['cash','Готівка','--p1'],['bank','Банки','--p2'],['biz','ФОП','--p3'],['dep','Депозити','--p4'],['savings','Ощадні рахунки','--g2'],['investment','Інвестиції','--g3'],['crypto','Крипта','--p5'],['other','Інше','--g4']];
-    return groups.map(([type,name,color])=>({type,name,color,amount:p.accounts.filter(a=>!a.archived&&a.type===type).reduce((n,a)=>n+E.value(a.balances,store.rates),0)})).filter(g=>g.amount>0);
+  function allocationCard() {
+    const accounts=activeAccounts().map(account=>({
+      account,
+      value:E.value(account.balances,store.rates),
+      color:MoneyAppearance.toneFor(MoneyAppearance.resolveAccount(account).colorId).ink
+    }));
+    if(!accounts.length)return '';
+    const positive=accounts.filter(entry=>entry.value>0);
+    const total=positive.reduce((sum,entry)=>sum+entry.value,0);
+    const bar=total?'<div class="bar" aria-hidden="true">'+positive.map(entry=>
+      '<span style="width:'+(100*entry.value/total)+'%;background:'+entry.color+'"></span>').join('')+'</div>':'';
+    const items=accounts.map(({account,value,color})=>{
+      const amount=homeShown(value);
+      return '<button type="button" class="home-account" data-action="account" data-id="'+esc(account.id)+'">'+
+        '<span class="pl-n"><i aria-hidden="true" style="background:'+color+'"></i>'+esc(account.name)+'</span>'+
+        '<span class="'+sizeClass(amount,'pl-a')+'">'+amount+'</span></button>';
+    }).join('');
+    return '<section class="card mystic-allocation" aria-label="Рахунки">'+bar+'<div class="two">'+items+'</div></section>';
   }
-  function allocationCard() { const total=E.total(p,store.rates), groups=allocation(); return '<div class="card"><div class="bar">'+groups.map(g=>'<span style="width:'+(total?g.amount/total*100:0)+'%;background:var('+g.color+')"></span>').join('')+'</div><div class="two" style="gap:10px 12px">'+groups.map(g=>'<div><div class="pl-n"><i style="background:var('+g.color+')"></i>'+g.name+'</div><div class="'+sizeClass(homeShown(g.amount),'pl-a')+'">'+homeShown(g.amount)+'</div></div>').join('')+'</div></div>'; }
   function fundsCard() { const total=E.total(p,store.rates), saved=E.pool(p,store.rates), free=total-saved, displayedFree=Math.max(0,free), ratio=total?Math.max(0,Math.min(100,free/total*100)):0; return '<div class="card"><div class="bar"><span style="width:'+ratio+'%;background:var(--accent)"></span><span style="width:'+(100-ratio)+'%;background:var(--g3)"></span></div><div class="two"><div><div class="pl-n"><i style="background:var(--accent)"></i>Вільні гроші</div><div class="'+sizeClass(homeShown(displayedFree),'big-a')+(displayedFree<0?' negative':'')+'">'+homeShown(displayedFree)+'</div></div><div><div class="pl-n"><i style="background:var(--g3)"></i>Відкладено на цілі</div><div class="'+sizeClass(homeShown(saved),'big-a')+'">'+homeShown(saved)+'</div></div></div></div>'+(free<-.1?'<div class="warn">Нестача забезпечення цілей: '+homeShown(-free)+'. Оцінка накопичень перевищує капітал.</div>':''); }
   function summary(withOverview) {
     const total=E.total(p,store.rates), text=homeShown(total); let change=0;
@@ -125,11 +139,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     const dates=[...p.accounts.map(a=>a.checked),...p.history.filter(e=>!e.void&&!e.superseded&&balanceTypes.has(e.type)).map(e=>e.date)].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||''));
     const updated=dates.sort().at(-1);
     const line='<div class="sub">'+(updated?'Оновлено '+new Date(updated+'T12:00:00').toLocaleDateString('uk-UA'):'Ще немає оновлень')+'</div>';
-    const currencyControl=withOverview?'<div class="hamzi-overview-tools">'+curCtl()+'</div>':curCtl();
+    const currencyControl=withOverview?'':curCtl();
     const label='<span class="lbl">Загальний капітал</span>';
     const amount='<div class="total'+(text.length>13?' xs':text.length>10?' sm':'')+'">'+text+'</div>';
-    return '<div><div class="hero-row">'+(withOverview?line:label)+currencyControl+'</div>'+amount+
-      (withOverview?label:line)+'</div>'+(p.goals.some(E.live)?fundsCard():'');
+    return '<div><div class="hero-row">'+label+currencyControl+'</div>'+amount+line+'</div>'+(p.goals.some(E.live)?fundsCard():'');
   }
   function renderAccountAppearance(value,size=24){
     if(value.symbolType==='emoji')return MoneyIcons.renderAppearance(value,size);
@@ -180,7 +193,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     const codes=[...new Set(accounts.flatMap(a=>Object.keys(a.balances)))];
     const currency=store.currency;
     if(!codes.includes(currency))codes.unshift(currency);
-    return '<div class="card accounts-overview"><div class="accounts-overview-heading"><span class="pl-n">Усього на рахунках</span>'+curCtl(codes,currency)+'</div><div class="total sm">'+shown(E.total(p,store.rates),currency)+'</div><div class="sub">'+counted(accounts.length,{one:'рахунок',few:'рахунки',many:'рахунків'})+' · '+counted(usedCurrencies().length,{one:'валюта',few:'валюти',many:'валют'})+'</div></div>'+(usedCurrencies().some(x=>x!==currency)?'<p class="note">'+rateCaption()+'</p>':'')+accounts.map(account=>accountCard(account,currency)).join('')+button('Звірити залишки','go','reconcile','second')+button(ic('plus',18)+'<span>Додати рахунок</span>','go','account-new','ghost add-account-button')+(p.accounts.some(a=>a.archived&&!a.deleted)?'<div class="sec"><h2>Архів</h2></div><div class="list">'+p.accounts.filter(a=>a.archived&&!a.deleted).map(a=>row(esc(a.name),'Історія збережена','Відновити','restore-account',a.id)).join('')+'</div>':'');
+    return '<div class="card accounts-overview"><div class="accounts-overview-heading"><span class="pl-n">Усього на рахунках</span>'+(store.look==='b'?'':curCtl(codes,currency))+'</div><div class="total sm">'+shown(E.total(p,store.rates),currency)+'</div><div class="sub">'+counted(accounts.length,{one:'рахунок',few:'рахунки',many:'рахунків'})+' · '+counted(usedCurrencies().length,{one:'валюта',few:'валюти',many:'валют'})+'</div></div>'+(usedCurrencies().some(x=>x!==currency)?'<p class="note">'+rateCaption()+'</p>':'')+accounts.map(account=>accountCard(account,currency)).join('')+button('Звірити залишки','go','reconcile','second')+button(ic('plus',18)+'<span>Додати рахунок</span>','go','account-new','ghost add-account-button')+(p.accounts.some(a=>a.archived&&!a.deleted)?'<div class="sec"><h2>Архів</h2></div><div class="list">'+p.accounts.filter(a=>a.archived&&!a.deleted).map(a=>row(esc(a.name),'Історія збережена','Відновити','restore-account',a.id)).join('')+'</div>':'');
   }
   const eventNames={correction:'Виправлення суми','goal-settled':'Ціль завершено без повторного списання','account-currency':'Валюти рахунку',reversal:'Скасування операції','rate-change':'Переоцінка за курсом','goal-move':'Перерозподіл накопичень','auto-goals':'Автоматичний внесок',reconcile:'Звірка залишків','goal-pin':'Пріоритет цілі','min-free':'Мінімальний вільний залишок',expense:'Витрата',income:'Дохід','month-total':'Витрати за місяць',balance:'Оновлення залишку',transfer:'Переказ',contribute:'Внесок у ціль',purchase:'Покупка цілі',month:'Зарплата та внески','goal-create':'Нова ціль','goal-settings':'Налаштування цілі','purchase-part':'Часткова оплата','purchase-credit':'Покупка в кредит','debt-payment':'Платіж за кредитом','goal-release':'Кошти звільнено','goal-unreserve':'Накопичення повернуто у вільні гроші','account-create':'Новий рахунок','salary-settings':'Розклад зарплати','account-settings':'Рахунок','account-remove':'Видалення рахунку'};
   const entryAccount = e => e.account || (e.type==='account-create'?e.accountData?.id:null);
@@ -526,7 +539,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
   function goalProgress(g) { return MoneyHomeMetrics.percent(E.saved(g,store.rates)+(g.paid||0),g.target).exact; }
   function goals() {
     const goals=p.goals.filter(E.live).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||goalProgress(b)-goalProgress(a)), finished=p.goals.filter(g=>g.status==='done'), active=goals.filter(g=>g.status==='active'), monthly=active.reduce((n,g)=>n+g.monthly*store.rates[g.currency],0);
-    return '<div class="hdr goals-toolbar"><h1 class="goals-page-title">Цілі</h1><div class="toolbar">'+button(ic('cat',24),'go','cats','iconbtn','aria-label="Колекція котів"')+curCtl()+'</div></div>'+'<div class="card"><div class="two"><div><div class="pl-n"><i style="background:var(--g3)"></i>Відкладено</div><div class="'+sizeClass(shown(E.pool(p,store.rates)),'big-a')+'">'+shown(E.pool(p,store.rates))+'</div></div><div><div class="pl-n"><i style="background:var(--accent)"></i>Вільні гроші</div><div class="'+sizeClass(shown(Math.max(0,E.free(p,store.rates))),'big-a')+'">'+shown(Math.max(0,E.free(p,store.rates)))+'</div></div><div><div class="pl-n">Активних цілей</div><div class="big-a">'+active.length+'</div></div><div><div class="pl-n">Планово на місяць</div><div class="'+sizeClass(shown(monthly),'big-a')+'">'+shown(monthly)+'</div></div></div></div>'+goals.map(g=>goalCard(g,false)).join('')+button('Нова ціль','go','goal-new','ghost')+(finished.length?'<div class="sec"><h2>Завершені</h2></div><div class="list">'+finished.map(g=>row(esc(g.name),g.status==='done'?'Покупку записано':'Кошти повернуто у вільні',ic('right',18),'goal',g.id)).join('')+'</div>':'')+'<p class="note">Валюта угорі змінює лише підсумки. Кожна ціль лишається у своїй валюті.</p>';
+    const title='<h1 class="goals-page-title">Цілі</h1>';
+    const toolbar=store.look==='b'?title:'<div class="hdr goals-toolbar">'+title+'<div class="toolbar">'+
+      button(ic('cat',24),'go','cats','iconbtn','aria-label="Колекція котів"')+curCtl()+'</div></div>';
+    return toolbar+'<div class="card"><div class="two"><div><div class="pl-n"><i style="background:var(--g3)"></i>Відкладено</div><div class="'+sizeClass(shown(E.pool(p,store.rates)),'big-a')+'">'+shown(E.pool(p,store.rates))+'</div></div><div><div class="pl-n"><i style="background:var(--accent)"></i>Вільні гроші</div><div class="'+sizeClass(shown(Math.max(0,E.free(p,store.rates))),'big-a')+'">'+shown(Math.max(0,E.free(p,store.rates)))+'</div></div><div><div class="pl-n">Активних цілей</div><div class="big-a">'+active.length+'</div></div><div><div class="pl-n">Планово на місяць</div><div class="'+sizeClass(shown(monthly),'big-a')+'">'+shown(monthly)+'</div></div></div></div>'+goals.map(g=>goalCard(g,false)).join('')+button('Нова ціль','go','goal-new','ghost')+(finished.length?'<div class="sec"><h2>Завершені</h2></div><div class="list">'+finished.map(g=>row(esc(g.name),g.status==='done'?'Покупку записано':'Кошти повернуто у вільні',ic('right',18),'goal',g.id)).join('')+'</div>':'')+'<p class="note">Валюта угорі змінює лише підсумки. Кожна ціль лишається у своїй валюті.</p>';
   }
   function goalScreen() {
     const g=gBy(params.id);if(!g)return goals();const color=goalPalette(g), saved=E.saved(g,store.rates), progress=MoneyHomeMetrics.percent(saved+(g.paid||0),g.target), percent=progress.label;
@@ -1037,7 +1053,9 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     $('view').classList.toggle('account-create-view',route==='account-new');
     document.querySelector('.app').classList.toggle('account-creating',route==='account-new');
     $('tabs').hidden=!!store.onboarding||route==='account-new';
-    let html=screens[route]();
+    const showHeader=store.look==='b'&&['home','accounts','goals','forecast','more'].includes(route);
+    const appHeader=showHeader?'<header class="hamzi-header"><span class="hamzi-wordmark"><img src="mascots/hamzi-mark.png" alt="" width="32" height="32">Hamzi</span><div class="hamzi-overview-tools">'+curCtl()+'</div></header>':'';
+    let html=appHeader+screens[route]();
     if(overlay)html+=overlay;
     $('view').innerHTML=(storageWarning?'<div class="warn">'+esc(storageWarning)+'</div>':'')+html;
     renderTabs(lastTab);
