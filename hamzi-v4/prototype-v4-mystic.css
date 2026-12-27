@@ -513,7 +513,6 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two:focu
 }
 
 /* November 29 study: deep violet, character detail, restrained jewel accents. */
-body[data-art="mystic"][data-look="b"]:has(.mystic-home) {--bg:#10101C;--muted:#BFAED2;}
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero {
   min-height:144px;background:radial-gradient(ellipse at 92% 65%,#64337855,transparent 60%),linear-gradient(#191525,#21192E);
   border-radius:22px 22px 0 0;

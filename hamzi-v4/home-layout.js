@@ -14,8 +14,8 @@
     function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update();});}
     function update(){
       for(const element of observed)if(!element.isConnected){resize.unobserve(element);observed.delete(element);}
-      if(!view.classList.contains('mystic-home'))return;
-      const tracks=[...view.querySelectorAll('.goal .trk')];
+      const onHome=view.classList.contains('mystic-home');
+      const tracks=onHome?view.querySelectorAll('.goal .trk'):[];
       for(const track of tracks){
         if(!observed.has(track)){resize.observe(track);observed.add(track);}
         const source=track.querySelector(':scope > div:not(.bg)');if(!source)continue;
@@ -33,7 +33,11 @@
         const goal=track.closest('.goal');const title=goal.querySelector('.g-name b')?.textContent||'Ціль';
         track.setAttribute('role','img');track.setAttribute('aria-label',view.querySelector('.balance-eye')?.getAttribute('aria-pressed')==='true'?'Прогрес приховано':title+': '+progress.toLocaleString('uk-UA',{maximumFractionDigits:1})+'%');
       }
-      const amounts=[...view.querySelectorAll('.mystic-hero .total,.mystic-funds .big-a,.mystic-allocation .pl-a')];
+      const amountSelector=onHome
+        ? '.mystic-hero .total,.mystic-funds .big-a,.mystic-allocation .pl-a'
+        : '.mystic-accounts .accounts-overview .total';
+      const amounts=view.querySelectorAll(amountSelector);
+      if(!amounts.length)return;
       const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
       for(const amount of amounts){
         if(!observed.has(amount)){resize.observe(amount);observed.add(amount);}

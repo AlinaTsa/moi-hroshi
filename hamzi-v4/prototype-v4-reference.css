@@ -260,7 +260,7 @@ body[data-art="mystic"][data-look="b"] .accounts-overview-heading .curctl {posit
 body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn {height:29px;min-height:29px;padding:0 5px;border:0;background:none;color:#F6EFFC;gap:6px;font-size:15px;}
 body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn svg {width:14px;height:14px;}
 body[data-art="mystic"][data-look="b"] .accounts-overview-heading .menu {top:32px;left:0;right:auto;background:#2A1D38;opacity:1;}
-body[data-art="mystic"][data-look="b"] .accounts-overview .total.sm[style] {font-size:30px!important;line-height:1.2;}
+.accounts-overview .total.sm {font-size:34px;line-height:1.2;margin-top:2px;}
 body[data-art="mystic"][data-look="b"] .accounts-overview>.sub {margin-top:7px;font-size:12px;color:#D3C3DF;}
 /* Accounts surfaces without a doubled outline or inset highlight. */
 body[data-art="mystic"][data-look="b"] .mystic-accounts .accounts-overview,
@@ -381,41 +381,41 @@ body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-fund
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-funds>.two {background:#ffffff06;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-allocation {padding:0 2px;}
 
-/* Home type scale: details, body text, section titles and capital. */
+/* Shared type scale: detail, body, title and capital. */
 body[data-art="mystic"][data-look="b"] {
-  --home-detail-size:12px;
-  --home-body-size:14px;
-  --home-title-size:16px;
-  --home-capital-size:44px;
+  --hamzi-detail-size:12px;
+  --hamzi-body-size:14px;
+  --hamzi-title-size:16px;
+  --hamzi-capital-size:44px;
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total:is(.sm,.xs) {
-  font-size:var(--home-capital-size);
+  font-size:var(--hamzi-capital-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.hidden-balance-caption {
-  font-size:var(--home-title-size);
+  font-size:var(--hamzi-title-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row .lbl,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-n),
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .cur-btn {
-  font-size:var(--home-body-size);
+  font-size:var(--hamzi-body-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a.sm {
-  font-size:var(--home-body-size);
+  font-size:var(--hamzi-body-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .sub,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .two>div .pl-n,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .two>div+div .pl-n,
-body[data-art="mystic"][data-look="b"] .mystic-home .goal :is(.g-bot,.g-bot .when,.g-name small),
+body[data-art="mystic"][data-look="b"] #view .goal :is(.g-bot,.g-bot .when,.g-name small),
 body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading>span,
-body[data-art="mystic"][data-look="b"]:has(.mystic-home) #tabs .tab {
-  font-size:var(--home-detail-size);
+body[data-art="mystic"][data-look="b"] #tabs .tab {
+  font-size:var(--hamzi-detail-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a.sm,
 body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading h2,
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-name b {
-  font-size:var(--home-title-size);
+body[data-art="mystic"][data-look="b"] #view .goal .g-name b {
+  font-size:var(--hamzi-title-size);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading {
   margin:4px 0 0;
@@ -425,18 +425,18 @@ body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading {
   gap:8px;
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading>span {text-align:right;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal {padding:11px 12px;border-radius:16px;}
+body[data-art="mystic"][data-look="b"] #view .goal {padding:11px 12px;border-radius:16px;}
 body[data-art="mystic"][data-look="b"] .mystic-home>.goal+.goal {margin-top:0;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-top {
+body[data-art="mystic"][data-look="b"] #view .goal .g-top {
   grid-template-columns:34px minmax(0,1fr) auto;
   column-gap:8px;
 }
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-ico {width:34px;height:34px;border-radius:10px;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-ico svg {width:21px;height:21px;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-name small {margin-top:2px;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-pct {font-size:var(--home-body-size);}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .trk {margin-top:7px;}
-body[data-art="mystic"][data-look="b"] .mystic-home .goal .g-bot {margin-top:6px;gap:4px 8px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-ico {width:34px;height:34px;border-radius:10px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-ico svg {width:21px;height:21px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-name small {margin-top:2px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-pct {font-size:var(--hamzi-body-size);}
+body[data-art="mystic"][data-look="b"] #view .goal .trk {margin-top:7px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-bot {margin-top:6px;gap:4px 8px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two>div {
   display:flex;
   flex-wrap:wrap;
@@ -448,7 +448,7 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {margin:0 0 0 auto;}
 @media(max-width:370px) {
   body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-a.sm,.pl-n) {
-    font-size:var(--home-detail-size);
+    font-size:var(--hamzi-detail-size);
   }
 }
 
@@ -456,7 +456,7 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {ma
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.lbl {
   display:block;
   margin-top:2px;
-  font-size:var(--home-body-size);
+  font-size:var(--hamzi-body-size);
   color:var(--muted);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero .sub {
@@ -487,3 +487,90 @@ body[data-art="mystic"][data-look="b"] #tabs .wave svg {filter:drop-shadow(0 0 2
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .curctl:not(.picker-up) .menu {
   top:100%;
 }
+
+/* Shared graphite palette across tabs and their detail screens. */
+body[data-art="mystic"][data-look="b"] {
+  --summary-glass:radial-gradient(ellipse 95% 55% at 50% 0,#292446,transparent),#171725;
+  --section-ink:#c4b8d9;
+}
+body[data-art="mystic"][data-look="b"] #view {
+  padding-inline:16px;
+  gap:10px;
+}
+body[data-art="mystic"][data-look="b"] #view :is(.hamzi-overview,.accounts-overview,.mystic-goal-summary) {
+  background:var(--summary-glass);
+  border:1px solid #303044;
+  box-shadow:none;
+  border-radius:21px;
+}
+body[data-art="mystic"][data-look="b"] :is(.acc,.goal,.list,.card,.pv,.chart):not(.accounts-overview,.mystic-goal-summary,.mystic-funds,.mystic-allocation) {
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:none;
+  border-radius:16px;
+}
+body[data-art="mystic"][data-look="b"] :is(.back,.iconbtn,.second,.ghost,.opt,.inp,.look,.pill,.menu,.seg,.movement-picker>summary,.qa button) {
+  background:var(--card);
+  border-color:var(--line);
+  color:var(--ink);
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] :is(.pill,.look,.seg button,.opt)[aria-pressed="true"] {
+  background:var(--sel);
+  border-color:var(--accent);
+  color:var(--ink);
+}
+body[data-art="mystic"][data-look="b"] .primary {
+  background:var(--accent);
+  border-color:transparent;
+  color:var(--on-accent);
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .cc {background:var(--soft);border-color:var(--line);color:var(--ink);}
+body[data-art="mystic"][data-look="b"] :is(.acc-ico,.g-ico) {border-color:transparent;box-shadow:none;}
+body[data-art="mystic"][data-look="b"] :is(.acc-ico,.g-ico) svg {filter:none;}
+body[data-art="mystic"][data-look="b"] :is(.head,.hdr) h1,
+body[data-art="mystic"][data-look="b"] .sec h2 {
+  font-size:var(--hamzi-title-size);
+  font-weight:600;
+  letter-spacing:normal;
+  color:var(--section-ink);
+}
+body[data-art="mystic"][data-look="b"] .sec {margin:4px 0 0;padding-inline:12px;}
+body[data-art="mystic"][data-look="b"] :is(.row,.legend,.opt,.form) small,
+body[data-art="mystic"][data-look="b"] :is(.note,.sub,.pl-n,.sec>span,.cc,.legend,.acc-n small,.badge),
+body[data-art="mystic"][data-look="b"] :is(.accounts-overview-heading,.mystic-goal-summary) .pl-n {
+  font-size:var(--hamzi-detail-size);
+}
+body[data-art="mystic"][data-look="b"] :is(.note,.sub,.pl-n,.acc-n small) {color:var(--muted);}
+body[data-art="mystic"][data-look="b"] :is(.row,.opt,.look,.pill,.second,.primary,.ghost,.seg button,.pv .r2,.cur-btn,.menu button) {
+  font-size:var(--hamzi-body-size);
+}
+body[data-art="mystic"][data-look="b"] :is(.acc-n b,.acc-t,.mystic-goal-summary .big-a,.mystic-goal-summary .big-a.sm) {
+  font-size:var(--hamzi-title-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-goal-summary .big-a {white-space:normal;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading {justify-content:space-between;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn {
+  height:44px;
+  min-height:44px;
+  min-width:44px;
+  justify-content:center;
+  font-size:var(--hamzi-body-size);
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .curctl:not(.picker-up) .menu {
+  top:100%;
+  left:auto;
+  right:0;
+  background:var(--card);
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview .total.sm {
+  font-size:min(var(--hamzi-capital-size),11vw);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview>.sub {color:var(--muted);}
+body[data-art="mystic"][data-look="b"] .chart svg text {font-family:inherit;font-size:var(--hamzi-detail-size);}
+body[data-art="mystic"][data-look="b"] :is(.fld>label,.money-suffix) {font-size:var(--hamzi-body-size);}
+body[data-art="mystic"][data-look="b"] .pv .r2>b {flex:none;max-width:54%;overflow-wrap:anywhere;}
