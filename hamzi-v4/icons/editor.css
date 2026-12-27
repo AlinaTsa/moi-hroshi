@@ -1,0 +1,63 @@
+/* One reusable appearance sheet. No styles escape this component. */
+#money-appearance-editor.mae-sheet {
+  box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;
+  max-height:calc(88dvh - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;
+  padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));
+  background:var(--card,#24182E);color:var(--ink,#F5EFFB);
+  border:0;border-radius:25px 25px 0 0;box-shadow:none;
+  animation:mae-appear 180ms ease-out;
+  scrollbar-width:thin;scrollbar-color:var(--line,#493451) transparent;
+}
+#money-appearance-editor::backdrop {background:#09060DB3;}
+#money-appearance-editor .mae-drag-zone {height:25px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab;}
+#money-appearance-editor .mae-handle {display:block;width:34px;height:4px;border-radius:3px;background:var(--muted,#B6A5C5);opacity:.45;}
+#money-appearance-editor .mae-header {display:flex;align-items:center;gap:11px;margin:1px 0 18px;min-width:0;}
+#money-appearance-editor .mae-preview {display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--mae-tone,var(--accent)) 14%,transparent);color:var(--mae-tone,var(--accent));}
+#money-appearance-editor .mae-preview svg {width:28px;height:28px;display:block;filter:none;}
+#money-appearance-editor .mae-titles {flex:1;min-width:0;}
+#money-appearance-editor h2 {font-size:21px;font-weight:600;letter-spacing:-.4px;line-height:1.25;margin:0;overflow-wrap:anywhere;}
+#money-appearance-editor .mae-titles p {font-size:12px;color:var(--muted,#B6A5C5);line-height:1.4;margin:4px 0 0;}
+#money-appearance-editor button {font:inherit;cursor:pointer;}
+#money-appearance-editor .mae-close,#money-appearance-editor .mae-back {display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:none;color:var(--muted,#B6A5C5);border:0;border-radius:0;box-shadow:none;}
+#money-appearance-editor .mae-close {font-size:25px;}
+#money-appearance-editor .mae-back {width:44px;min-width:44px;margin-left:-7px;}
+#money-appearance-editor .mae-section-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;min-height:28px;}
+#money-appearance-editor h3 {font-size:14px;font-weight:600;margin:0;}
+#money-appearance-editor .mae-text-action {display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0;border:0;background:none;color:var(--accent,#C5A5F0);box-shadow:none;font-size:12px;}
+#money-appearance-editor .mae-text-action span {font-size:22px;font-weight:400;line-height:1;}
+#money-appearance-editor .mae-recommended {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px;}
+#money-appearance-editor .mae-icon-choice {display:grid;place-items:center;min-width:44px;min-height:44px;aspect-ratio:1;padding:0;border:1px solid transparent;border-radius:11px;background:var(--soft,#30243B);color:var(--mae-tone,var(--accent));box-shadow:none;}
+#money-appearance-editor .mae-icon-choice svg {display:block;width:26px;height:26px;filter:none;}
+#money-appearance-editor .mae-icon-choice[aria-pressed="true"] {border-color:var(--mae-tone,var(--accent));background:color-mix(in srgb,var(--mae-tone,var(--accent)) 13%,var(--soft,#30243B));}
+#money-appearance-editor .mae-emoji-action {display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:12px;background:var(--soft,#30243B);color:var(--ink,#F5EFFB);box-shadow:none;margin:0 0 16px;font-size:13px;}
+#money-appearance-editor .mae-emoji-action>svg:first-child {color:var(--accent,#C5A5F0);flex:none;}
+#money-appearance-editor .mae-emoji-action>svg:last-child {margin-left:auto;color:var(--muted,#B6A5C5);width:17px;height:17px;flex:none;}
+#money-appearance-editor .mae-colors {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:6px;row-gap:3px;margin:0 0 12px;}
+#money-appearance-editor .mae-color {display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;}
+#money-appearance-editor .mae-color-dot {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#21162F;font-size:19px;font-weight:500;line-height:1;}
+#money-appearance-editor .mae-done,#money-appearance-editor .mae-use-emoji {display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0;padding:11px 15px;border:0;border-radius:14px;background:var(--accent,#C5A5F0);color:var(--on-accent,#21162F);box-shadow:none;font-size:15px;font-weight:600;}
+#money-appearance-editor .mae-library {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:4px;}
+#money-appearance-editor .mae-emojis {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px;}
+#money-appearance-editor .mae-emoji {display:inline-block;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:none;}
+#money-appearance-editor .mae-help {font-size:13px;color:var(--muted,#B6A5C5);line-height:1.5;margin:0 0 14px;}
+#money-appearance-editor .mae-emoji-label {display:block;margin:0 0 7px;font-size:13px;color:var(--muted,#B6A5C5);}
+#money-appearance-editor .mae-custom-emoji {width:100%;max-width:100%;min-height:48px;border:1px solid var(--line,#493451);border-radius:12px;background:var(--soft,#30243B);color:var(--ink,#F5EFFB);padding:10px 12px;font-size:24px;scroll-margin-block:20px;}
+#money-appearance-editor .mae-custom-emoji[aria-invalid="true"] {border-color:var(--bad,#FF918D);}
+#money-appearance-editor .mae-error {font-size:12px;line-height:1.4;color:var(--bad,#FF918D);margin:9px 0;}
+#money-appearance-editor .mae-error:empty {display:none;}
+#money-appearance-editor .mae-use-emoji {margin-top:14px;}
+#money-appearance-editor button:disabled {opacity:.45;cursor:default;}
+#money-appearance-editor button:focus-visible {outline:2px solid var(--accent,#C5A5F0);outline-offset:3px;}
+#money-appearance-editor .mae-icon-choice:focus-visible {outline-offset:2px;}
+@keyframes mae-appear {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:350px){
+  #money-appearance-editor.mae-sheet {padding-inline:14px;}
+  #money-appearance-editor .mae-recommended,#money-appearance-editor .mae-colors {gap:3px;}
+  #money-appearance-editor .mae-library,#money-appearance-editor .mae-emojis {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+  #money-appearance-editor h2 {font-size:19px;}
+  #money-appearance-editor .mae-header {gap:8px;}
+  #money-appearance-editor .mae-back {margin-left:-5px;}
+}
+@media(prefers-reduced-motion:reduce){#money-appearance-editor.mae-sheet {animation:none;}}
+
+#money-appearance-editor *,#money-appearance-editor *::before,#money-appearance-editor *::after {box-sizing:border-box;}
