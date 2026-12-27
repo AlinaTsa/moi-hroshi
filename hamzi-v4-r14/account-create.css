@@ -1,0 +1,140 @@
+/* Account creation only: compact fields, optional appearance sheet, one page scroll. */
+.account-creating .tabs {display:none!important;}
+body[data-shell="compact"] #view.account-create-view {
+  gap:10px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+}
+#view.account-create-view .account-create-header {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
+}
+#view.account-create-view .account-create-back,
+#view.account-create-view .account-design-trigger {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;border:0;background:none;box-shadow:none;color:var(--accent);
+}
+#view.account-create-view .account-create-back {width:44px;padding:0;border-radius:0;}
+#view.account-create-view .account-design-trigger {padding:0 2px;font-size:14px;font-weight:500;}
+#view.account-create-view .account-create-back svg {width:23px;height:23px;}
+#view.account-create-view .account-design-trigger svg {width:21px;height:21px;}
+#view.account-create-view .account-create-back:focus-visible,
+#view.account-create-view .account-design-trigger:focus-visible,
+#view.account-create-view .add-initial-currency:focus-visible {
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+}
+#view.account-create-view .form[data-form="account-create"] {gap:18px;min-width:0;}
+#view.account-create-view .account-identity-card {
+  display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:16px;
+  min-width:0;padding:16px;border:1px solid var(--line);border-radius:22px;
+  background:var(--card);box-shadow:none;
+}
+#view.account-create-view .account-create-preview {
+  display:grid;place-items:center;width:56px;height:56px;border-radius:17px;
+  flex:none;color:var(--account-tone,var(--account-color,var(--accent)));
+  background:color-mix(in srgb,currentColor 12%,transparent);
+}
+#view.account-create-view .account-create-preview svg {width:32px;height:32px;filter:none;}
+#view.account-create-view .account-identity-fields {min-width:0;}
+#view.account-create-view .account-identity-fields>.fld {gap:3px;min-width:0;}
+#view.account-create-view .account-identity-fields>.fld+ .fld {
+  padding-top:12px;margin-top:9px;border-top:1px solid var(--line);
+}
+#view.account-create-view .account-identity-fields .currency-caption,
+#view.account-create-view .account-identity-fields label {font-size:12px;color:var(--muted);line-height:1.4;}
+#view.account-create-view .account-identity-fields .inp {
+  width:100%;min-width:0;min-height:38px;padding:4px 0;border:0;border-radius:0;
+  background:none;box-shadow:none;color:var(--ink);font-size:16px;line-height:1.4;
+}
+#view.account-create-view .account-identity-fields .movement-picker>summary {min-height:36px;font-size:17px;font-weight:600;}
+#view.account-create-view .account-identity-fields .movement-picker>summary svg {width:17px;height:17px;flex:none;}
+#view.account-create-view .account-identity-fields .inp:focus-visible {outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+#view.account-create-view .initial-balance-title {
+  display:flex;align-items:center;gap:9px;margin:3px 0 0;font-size:17px;font-weight:600;line-height:1.4;
+}
+#view.account-create-view .initial-balance-title svg {width:23px;height:23px;color:var(--accent);flex:none;}
+#view.account-create-view .initial-balances {display:grid;gap:10px;min-width:0;}
+#view.account-create-view .initial-balance {
+  position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) 44px;
+  align-items:center;gap:0;min-width:0;padding:4px 6px 4px 13px;border:1px solid var(--line);
+  border-radius:18px;background:var(--card);box-shadow:none;
+}
+#view.account-create-view .initial-balance>.fld:first-child {grid-column:1;grid-row:1;min-width:0;gap:0;}
+#view.account-create-view .initial-balance>.fld:nth-of-type(2) {
+  grid-column:2;grid-row:1;min-width:0;gap:0;padding-left:13px;border-left:1px solid var(--line);
+}
+#view.account-create-view .initial-balance>.fld:first-child>.currency-caption,
+#view.account-create-view .initial-balance>.fld:nth-of-type(2)>label {
+  position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+}
+#view.account-create-view .initial-balance .inp {
+  width:100%;min-width:0;min-height:44px;padding:8px 7px 8px 0;border:0;border-radius:0;
+  background:none;box-shadow:none;font-size:16px;line-height:1.35;
+}
+#view.account-create-view .initial-balance .movement-picker>summary {min-height:44px;gap:7px;font-size:15px;}
+#view.account-create-view .initial-balance .movement-picker>summary>span {min-width:0;overflow-wrap:anywhere;}
+#view.account-create-view .initial-balance .movement-picker>summary svg {width:16px;height:16px;flex:none;}
+#view.account-create-view .initial-balance .remove-balance {
+  position:static;grid-column:3;grid-row:1;justify-self:center;
+  display:grid;place-items:center;width:44px;min-width:44px;min-height:44px;
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-size:22px;
+}
+#view.account-create-view .initial-balance .quick-currencies {display:none;}
+#view.account-create-view .initial-balance .picker-panel {
+  left:0;right:auto;width:min(288px,calc(100vw - 58px));background:var(--card);
+}
+#view.account-create-view .add-initial-currency {
+  align-self:flex-start;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+  width:auto;min-height:44px;padding:0 2px;border:0;border-radius:0;background:none;
+  color:var(--accent);box-shadow:none;font-size:15px;font-weight:500;
+}
+#view.account-create-view .form[data-form="account-create"]>.primary {margin-top:4px;}
+#view.account-create-view .form[data-form="account-create"]>.error:empty {display:none;}
+
+/* Native modal lives in the top layer; only the sheet itself scrolls while open. */
+#account-design-sheet.account-design-sheet {
+  position:fixed;inset:auto 0 0;margin:0 auto;
+  width:min(100%,480px);max-width:100%;max-height:85dvh;
+  padding:12px 18px calc(20px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;
+  background:var(--card);color:var(--ink);box-shadow:none;
+}
+#account-design-sheet.account-design-sheet::backdrop {background:#09070DB3;}
+#account-design-sheet .account-design-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+#account-design-sheet .account-design-heading h2 {font-size:18px;font-weight:600;margin:0;}
+#account-design-sheet .account-design-heading button {
+  display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+  border:0;background:none;box-shadow:none;color:var(--muted);font-size:24px;
+}
+#account-design-sheet .appearance-picker {padding:0;border:0;background:none;box-shadow:none;}
+#account-design-sheet .appearance-picker>summary {min-height:36px;color:var(--muted);font-size:13px;}
+#account-design-sheet .appearance-search {background:var(--soft);border-color:var(--line);}
+#account-design-sheet .appearance-icons {grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;}
+#account-design-sheet .appearance-choice,
+#account-design-sheet .appearance-color {
+  min-height:48px;min-width:44px;background:var(--soft);border:1px solid transparent;box-shadow:none;
+}
+#account-design-sheet .appearance-choice[aria-pressed="true"],
+#account-design-sheet .appearance-color[aria-pressed="true"] {
+  border-color:var(--accent);background:color-mix(in srgb,var(--soft) 85%,var(--accent));
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+#account-design-sheet .appearance-colors {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px;}
+#account-design-sheet button:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+@media(max-width:350px){
+  #view.account-create-view .account-identity-card {grid-template-columns:48px minmax(0,1fr);gap:12px;padding:13px;}
+  #view.account-create-view .account-create-preview {width:48px;height:48px;border-radius:14px;}
+  #view.account-create-view .account-create-preview svg {width:29px;height:29px;}
+  #view.account-create-view .initial-balance {grid-template-columns:86px minmax(0,1fr) 44px;padding-left:10px;}
+  #view.account-create-view .initial-balance>.fld:nth-of-type(2) {padding-left:10px;}
+  #view.account-create-view .initial-balance .remove-balance {width:44px;min-width:44px;}
+}
+
+#view.account-create-view .initial-balance .money-input {min-width:0;width:100%;padding:0;background:none;border:0;border-radius:0;box-shadow:none;}
+#view.account-create-view .initial-balance .money-suffix {display:none;}
+#view.account-create-view .initial-balance .money-input>input {padding-right:0;}
+
+#view.account-create-view .initial-balance-title h2 {font:inherit;margin:0;}
+#view.account-create-view .initial-balance-title svg {--icon-stroke:currentColor;--icon-gold:currentColor;--icon-fill:none;}
+#view.account-create-view {scroll-padding-block:20px 80px;}
+#view.account-create-view input {scroll-margin-block:20px;}

@@ -623,12 +623,12 @@ body[data-art="mystic"][data-look="b"] .hamzi-header .curctl .menu {background:v
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {justify-content:center;min-height:24px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding-top:8px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.sub {margin-top:3px;text-align:center;}
-/* Separate name and amount rows keep both columns aligned. */
+/* Keep each account name and amount on one compact line. */
 .home-account {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  align-content:center;
-  gap:2px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
   min-width:0;
   min-height:44px;
   padding:3px 0;
@@ -640,16 +640,18 @@ body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero
 .home-account .pl-n {min-width:0;}
 .home-account-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .home-account .pl-a {margin:0;font-variant-numeric:tabular-nums;}
-body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 14px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 12px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-n {
-  font-size:var(--hamzi-detail-size);
-  color:var(--muted);
+  font-size:clamp(11px,3vw,13px);
 }
-body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .home-account .pl-a {
+  flex:none;
+  max-width:62%;
   margin:0;
-  text-align:left;
-  font-weight:600;
-  overflow-wrap:anywhere;
+  font-size:clamp(11px,3.3vw,14px);
+  text-align:right;
+  white-space:nowrap;
+  overflow-wrap:normal;
 }
 #view.balances-hidden :is(.chart,.trk,.hamzi-overview .bar,.hamzi-overview .warn,[data-form="expense-plan"]) {visibility:hidden;}
 body[data-art="mystic"][data-look="b"] #view:has(.hamzi-header) {
