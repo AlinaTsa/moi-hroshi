@@ -452,13 +452,18 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {ma
   }
 }
 
-/* Balance actions share the caption's row. Keep the 44px touch targets. */
-body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row .lbl {
+/* Balance actions share the update row and retain 44px touch targets. */
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.lbl {
+  display:block;
+  margin-top:2px;
+  font-size:var(--home-body-size);
   color:var(--muted);
-  text-align:left;
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero .sub {
-  margin-top:2px;
+  min-width:0;
+  width:auto;
+  margin:0;
+  text-align:left;
   color:var(--muted);
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading h2 {

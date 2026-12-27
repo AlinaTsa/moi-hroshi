@@ -126,7 +126,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     const updated=dates.sort().at(-1);
     const line='<div class="sub">'+(updated?'Оновлено '+new Date(updated+'T12:00:00').toLocaleDateString('uk-UA'):'Ще немає оновлень')+'</div>';
     const currencyControl=withOverview?'<div class="hamzi-overview-tools">'+curCtl()+'</div>':curCtl();
-    return '<div><div class="hero-row"><span class="lbl">Загальний капітал</span>'+currencyControl+'</div><div class="total'+(text.length>13?' xs':text.length>10?' sm':'')+'">'+text+'</div>'+line+'</div>'+(p.goals.some(E.live)?fundsCard():'');
+    const label='<span class="lbl">Загальний капітал</span>';
+    const amount='<div class="total'+(text.length>13?' xs':text.length>10?' sm':'')+'">'+text+'</div>';
+    return '<div><div class="hero-row">'+(withOverview?line:label)+currencyControl+'</div>'+amount+
+      (withOverview?label:line)+'</div>'+(p.goals.some(E.live)?fundsCard():'');
   }
   function renderAccountAppearance(value,size=24){
     if(value.symbolType==='emoji')return MoneyIcons.renderAppearance(value,size);

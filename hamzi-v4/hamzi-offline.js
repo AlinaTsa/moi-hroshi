@@ -1,7 +1,7 @@
 'use strict';
 
 /* Cache the assets used by v4. Financial data stays in browser storage. */
-const cacheName = 'hamzi-v4-pages-6';
+const cacheName = 'hamzi-v4-pages-7';
 const files = [
   'index.html', 'prototype-v4.html',
   'prototype-v4-compact.css', 'prototype-v4-mystic.css', 'prototype-v4-reference.css',
