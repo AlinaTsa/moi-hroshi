@@ -125,11 +125,11 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
       '<span style="width:'+(100*entry.value/total)+'%;background:'+entry.color+'"></span>').join('')+'</div>':'';
     const items=accounts.map(({account,value,color})=>{
       const amount=homeShown(value);
-      return '<button type="button" class="home-account" data-action="account" data-id="'+esc(account.id)+'">'+
+      return '<li class="home-account">'+
         '<span class="pl-n"><i aria-hidden="true" style="background:'+color+'"></i><span class="home-account-name">'+esc(account.name)+'</span></span>'+
-        '<span class="'+sizeClass(amount,'pl-a')+'">'+amount+'</span></button>';
+        '<span class="'+sizeClass(amount,'pl-a')+'">'+amount+'</span></li>';
     }).join('');
-    return '<section class="card mystic-allocation" aria-label="Рахунки">'+bar+'<div class="two">'+items+'</div></section>';
+    return '<section class="card mystic-allocation" aria-label="Рахунки">'+bar+'<ul class="two home-account-list" role="list">'+items+'</ul></section>';
   }
   function fundsCard() { const total=E.total(p,store.rates), saved=E.pool(p,store.rates), free=total-saved, displayedFree=Math.max(0,free), ratio=total?Math.max(0,Math.min(100,free/total*100)):0; return '<div class="card"><div class="bar"><span style="width:'+ratio+'%;background:var(--accent)"></span><span style="width:'+(100-ratio)+'%;background:var(--g3)"></span></div><div class="two"><div><div class="pl-n"><i style="background:var(--accent)"></i>Вільні гроші</div><div class="'+sizeClass(homeShown(displayedFree),'big-a')+(displayedFree<0?' negative':'')+'">'+homeShown(displayedFree)+'</div></div><div><div class="pl-n"><i style="background:var(--g3)"></i>Відкладено на цілі</div><div class="'+sizeClass(homeShown(saved),'big-a')+'">'+homeShown(saved)+'</div></div></div></div>'+(free<-.1?'<div class="warn">Нестача забезпечення цілей: '+homeShown(-free)+'. Оцінка накопичень перевищує капітал.</div>':''); }
   function summary(withOverview) {

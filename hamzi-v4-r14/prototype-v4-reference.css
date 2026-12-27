@@ -623,18 +623,16 @@ body[data-art="mystic"][data-look="b"] .hamzi-header .curctl .menu {background:v
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {justify-content:center;min-height:24px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding-top:8px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.sub {margin-top:3px;text-align:center;}
-/* Keep each account name and amount on one compact line. */
+/* Read-only account summary. */
+.home-account-list {margin:0;padding:0;list-style:none;}
 .home-account {
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:4px;
   min-width:0;
-  min-height:44px;
-  padding:3px 0;
-  border:0;
-  border-radius:6px;
-  background:none;
+  min-height:25px;
+  padding:2px 0;
   text-align:left;
 }
 .home-account .pl-n {min-width:0;}
