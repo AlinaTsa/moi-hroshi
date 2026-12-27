@@ -660,3 +660,14 @@ body[data-art="mystic"][data-look="b"] #view.balances-hidden .total {
   }
   body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {justify-self:end;}
 }
+
+/* Slide away on scroll down without changing the scroll layout. */
+.hamzi-header {transition:transform 180ms ease-out;}
+.hamzi-header.header-slid-away {
+  transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - env(safe-area-inset-top,0px) - 24px));
+  pointer-events:none;
+}
+body.calm .hamzi-header {transition:none;}
+@media(prefers-reduced-motion:reduce) {
+  .hamzi-header {transition:none;}
+}

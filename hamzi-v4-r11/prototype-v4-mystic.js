@@ -19,6 +19,28 @@
     }
   }
   view.addEventListener('click',event=>{if(!event.target.closest('.balance-eye'))return;amountsHidden=!amountsHidden;observer.disconnect();applyPrivacy();observer.observe(view,{childList:true});});
+  let scrollHeader=null;
+  let lastScroll=0;
+  view.addEventListener('scroll',()=>{
+    if(!scrollHeader)return;
+    const maxScroll=Math.max(0,view.scrollHeight-view.clientHeight);
+    const top=Math.max(0,Math.min(maxScroll,view.scrollTop));
+    const distance=top-lastScroll;
+    if(top<8||scrollHeader.querySelector('details[open], :focus-visible')){
+      scrollHeader.classList.remove('header-slid-away');
+      lastScroll=top;
+      return;
+    }
+    if(distance>=4||distance<=-4){
+      scrollHeader.classList.toggle('header-slid-away',distance>0);
+      lastScroll=top;
+    }
+  },{passive:true});
+  view.addEventListener('focusin',event=>{
+    if(scrollHeader?.contains(event.target)&&event.target.matches(':focus-visible')){
+      scrollHeader.classList.remove('header-slid-away');
+    }
+  });
   function fundIcon(name){
     const span=document.createElement('span');span.className='mystic-fund-icon';span.setAttribute('aria-hidden','true');
     span.innerHTML=name==='funds'?ic('account-coins',23):ic('tabGoal',23);
@@ -28,7 +50,12 @@
     observer.disconnect();
     view.classList.remove('mystic-home','mystic-accounts','mystic-goals');
     const overview=view.querySelector(':scope > .hamzi-overview')||view;
-    const tools=view.querySelector('.hamzi-overview-tools');
+    const header=view.querySelector('.hamzi-header');
+    if(header!==scrollHeader){
+      scrollHeader=header;
+      lastScroll=Math.max(0,view.scrollTop);
+    }
+    const tools=header?.querySelector('.hamzi-overview-tools');
     const hero=overview.querySelector(':scope > div > .hero-row')?.parentElement;
     if((tools||hero)&&!view.querySelector('.balance-eye')){
       const eye=document.createElement('button');eye.type='button';eye.className='balance-eye';

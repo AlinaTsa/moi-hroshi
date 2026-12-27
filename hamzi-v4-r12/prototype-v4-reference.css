@@ -1,0 +1,673 @@
+/* Reference study, home only. Existing actions and financial data are retained. */
+body[data-art="mystic"][data-look="b"]:has(.mystic-home) {
+  --g1:#DF9CEC;--t1:#64366B;--g2:#80EAC4;--t2:#244E49;
+}
+body[data-art="mystic"][data-look="b"] #view.mystic-home {padding:16px 16px 22px;gap:10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero {
+  min-height:116px;padding:0 14px 13px;margin-bottom:-10px;
+  background:linear-gradient(110deg,#171323,#20162B);border-radius:18px 18px 0 0;
+  overflow:visible;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row {height:36px;gap:7px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row .lbl {font-size:12px;white-space:nowrap;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn {min-height:30px;font-size:12px;padding:3px 9px;background:#67407970;border-radius:20px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total {font-size:30px;line-height:1.25;letter-spacing:-.8px;max-width:75%;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.xs {font-size:25px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .sub {font-size:11px;margin-top:6px;color:#C4A7DB;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {top:43px;right:4px;width:36px;height:36px;min-height:36px;background:#674079BB;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds {
+  padding:0 10px 11px;margin-bottom:-10px;background:linear-gradient(#20162B,#241A30);position:relative;z-index:2;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two {
+  padding:12px 0;border:1px solid #AD6CC52B;border-radius:17px;
+  background:linear-gradient(120deg,#4A2D5C77,#282135B3);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div+div {grid-template-columns:31px minmax(0,1fr);gap:0 8px;padding:0 10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-fund-icon {width:31px;height:31px;color:#CE8FE9;background:#8F55AC30;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .pl-n,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div+div .pl-n {font-size:10px;color:#D0B6E2;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a {font-size:16px;letter-spacing:-.3px;margin-top:3px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation {
+  padding:0 14px 12px;background:linear-gradient(#241A30,#21192D);border-radius:0 0 19px 19px;margin-bottom:4px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar {height:7px;margin:0 0 6px;border-radius:8px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar span {height:7px;border-radius:8px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px!important;
+  overflow:visible;padding:0;scroll-snap-type:none;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two>div {
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:5px;min-width:0;min-height:29px;padding:5px 0;border-bottom:1px solid #B18EC30C;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-n {font-size:10px;white-space:nowrap;gap:5px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {font-size:11px;font-weight:600;letter-spacing:-.25px;margin:0;white-space:nowrap;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a.sm {font-size:10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .goal {padding:12px 13px;border-radius:16px;border:1px solid #B875D22A;background:linear-gradient(115deg,#392342,#211C30 80%);}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-top {gap:10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico {width:35px;height:35px;border-radius:50%;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico svg {width:23px;height:23px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name b {font-size:16px;font-weight:600;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name small {font-size:12px;color:#EEE5F6;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-pct {font-size:15px;font-weight:600;border-radius:20px;padding:5px 9px;background:color-mix(in srgb,currentColor 15%,transparent);}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk {height:7px;margin-top:10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk div {height:7px;border-radius:8px;mask-image:none;-webkit-mask-image:none;}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk .bg {background:#443152;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot {border:0;padding-top:0;margin-top:8px;font-size:10px;color:#D4C4E0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot>span:first-child::before {content:'⟳';font-size:16px;margin-right:5px;color:#B58DCB;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot .when {padding-left:10px;border-left:1px solid #AC77C23B;font-size:10px;color:#D4C4E0;}
+body[data-art="mystic"][data-look="b"]:has(.mystic-home) .tabs {border:1px solid #9360B01F;border-bottom:0;padding:5px 9px env(safe-area-inset-bottom,0px);border-radius:31px 31px 0 0;}
+body[data-art="mystic"][data-look="b"]:has(.mystic-home) .tab {min-height:55px;font-size:10px;}
+body[data-art="mystic"][data-look="b"]:has(.mystic-home) .tab[aria-current="page"] {background:linear-gradient(125deg,#9B4BA8,#4D2B63);border-radius:24px;}
+@media(max-width:370px){
+  body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 10px!important;}
+  body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-n {font-size:9px;}
+  body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {font-size:10px;}
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero {min-height:126px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .pl-n,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div+div .pl-n {font-size:11px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a {font-size:17px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a.sm {font-size:14px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.hidden-balance-caption {font-size:19px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds {z-index:1;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .sub {z-index:5;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {z-index:6;}
+/* Header controls match the reference, while retaining 44px hit areas. */
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row {gap:8px;height:40px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  gap:6px;min-height:44px;height:44px;padding:0 12px;background:none;
+  border:0;border-radius:20px;color:#F1E4FA;font-size:13px;font-weight:500;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn::before {
+  content:"";position:absolute;inset:8px 0;background:#553365B3;border-radius:20px;z-index:-1;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn svg {width:14px;height:14px;color:#CE94E4;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {
+  width:44px;height:44px;min-height:44px;top:40px;right:1px;
+  background:none;border:0;isolation:isolate;color:#FAF2FF;
+  --icon-fill:none;--icon-stroke:#FAF2FF;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye::before {
+  content:"";position:absolute;inset:4px;background:#573367;border-radius:50%;z-index:-1;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye svg {width:23px;height:23px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye svg g:last-child {display:none;}
+/* Plain currency symbol, fully opaque menu above all balance text. */
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn {padding:0 5px;min-width:44px;background:none;border:0;font-size:14px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn::before {display:none;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row {z-index:20;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .curctl {position:static;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .menu {
+  top:40px;left:0;right:auto;width:min(280px,calc(100vw - 64px));
+  background:#2A1D38;opacity:1;backdrop-filter:none;z-index:30;
+  box-shadow:0 12px 28px #08050F80;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {top:0;right:0;width:44px;height:44px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye::before {inset:8px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye svg {width:18px;height:18px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {z-index:21;}
+/* Segmented square tracks, with a continuous colour gradient through the fill. */
+body[data-art="mystic"][data-look="b"] .trk {
+  height:8px;border-radius:0;
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0,#000 8px,transparent 8px,transparent 12px);
+  mask-image:repeating-linear-gradient(90deg,#000 0,#000 8px,transparent 8px,transparent 12px);
+}
+body[data-art="mystic"][data-look="b"] .trk div,
+body[data-art="mystic"][data-look="b"] .mystic-home .trk div {
+  height:8px;border-radius:0;mask-image:none;-webkit-mask-image:none;
+}
+body[data-art="mystic"][data-look="b"] .trk div:not(.bg) {
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--goal-ink,var(--accent)) 60%,white),var(--goal-ink,var(--accent)))!important;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk {height:8px;}
+body[data-art="mystic"][data-look="b"] .balance-eye[aria-pressed="false"] .eye-slash {display:none;}
+/* Short currency codes need only a compact menu. */
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .menu {
+  width:116px;left:auto;right:0;padding:4px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .curctl {position:relative;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .menu button {padding-inline:10px;font-size:13px;gap:12px;min-height:44px;white-space:nowrap;}
+
+/* Quieter hierarchy: character detail, neutral goal surfaces, colour as information. */
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye {color:#C6B4D5;--icon-stroke:#C6B4D5;}
+body[data-art="mystic"][data-look="b"] .mystic-home .balance-eye::before {background:#422D505C;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .sub {font-size:10px;color:#ADA4B8;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar span {height:3px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two>div {border-bottom:0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .goal {background:#211E27;border:0;border-radius:21px;padding:15px 14px;box-shadow:none;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-top {display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico {grid-column:1;grid-row:1;width:24px;height:24px;border-radius:0;background:none!important;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico svg {width:24px;height:24px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name {display:contents;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name b {grid-column:2;grid-row:1;font-size:16px;font-weight:500;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name small {grid-column:1/-1;grid-row:2;color:#B8B3BD;font-size:12px;margin-top:7px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-pct {grid-column:3;grid-row:1;padding:0;background:none;font-size:15px;font-weight:400;}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk .bg {background:#39343F;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot,
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot .when {color:#B8B3BD;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot>span:first-child::before {display:none;}
+
+/* Home refinement: compact goal hierarchy; keep the existing segmented track. */
+body[data-art="mystic"][data-look="b"] .mystic-home > .goal + .goal {margin-top:2px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .goal {
+  padding:16px;border:0;border-radius:20px;background:#211E27;box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-top {
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:11px;row-gap:0;align-items:center;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico {
+  grid-column:1;grid-row:1;width:44px;height:44px;border-radius:13px;
+  background:color-mix(in srgb,currentColor 10%,transparent)!important;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-ico svg {width:25px;height:25px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name {display:block;grid-column:2;grid-row:1;min-width:0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name b {font-size:16px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-name small {font-size:12px;line-height:1.4;margin-top:4px;color:#B8B3BD;overflow-wrap:anywhere;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-pct {grid-column:3;grid-row:1;align-self:center;font-size:16px;background:none;padding:0;border:0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk {margin-top:12px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot {margin-top:10px;gap:8px;flex-wrap:wrap;font-size:11px;color:#B8B3BD;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot .when {padding-left:0;border:0;color:#B8B3BD;font-size:11px;margin-left:auto;}
+body[data-art="mystic"][data-look="b"] .mystic-home .g-bot .when>span {color:inherit!important;}
+
+/* Glass navigation stays in the shell layout, below the scrolling view. */
+#tabs[hidden]{display:none}
+#tabs{
+ position:relative;z-index:4;display:flex;flex:none;align-self:center;
+ margin:4px auto calc(14px + env(safe-area-inset-bottom,0px));
+ width:min(394px,calc(100% - 32px));height:58px;padding:0 10px;gap:0;
+ border-radius:40px;overflow:hidden;isolation:isolate;
+ border:1px solid #d8ddff44;background:linear-gradient(165deg,#ffffff15,transparent 38%,#a5baff0b 75%,#ffffff12),#191931c9;
+ backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);
+ box-shadow:inset 0 1px 1px #ffffff42,inset 0 -1px 2px #d7c8ff3d,inset 0 0 14px #bccaff13,0 8px 24px #0008;
+ --ink:#c4adff;--step:calc((100% - 20px)/5)
+}
+#tabs .tab{position:relative;flex:1;min-width:0;min-height:44px;height:100%;padding:0;background:none;font-weight:500;gap:3px;font-size:clamp(10px,2.9vw,11.5px);line-height:1.1;color:#d1cfe2;transition:color .2s;border-radius:32px}
+#tabs .tab span{z-index:1;text-shadow:0 1px 3px #151322}
+#tabs .tab:focus-visible{outline:2px solid #ddccff;outline-offset:-5px}
+#tabs .tab[aria-current]{color:var(--ink);filter:drop-shadow(0 0 7px #b799ff80)}
+#tabs .tab[aria-current] svg{stroke-width:2.35;color:#c6a4ff;fill:none}
+#tabs .tab svg{width:20px;height:20px;position:relative;transform:translateY(-1px)}
+#tabs .tab span{position:relative;translate:0 2px}
+#tabs .tab[aria-current] span{color:#ddccff}
+
+#tabs .wave{position:absolute;bottom:0;left:10px;width:var(--step);height:100%;pointer-events:none;
+ transform:translateX(calc(var(--index)*100%));transition:transform .32s cubic-bezier(.38,.04,.22,1);
+ background:radial-gradient(ellipse 60% 80% at 50% 100%,#9966ff47,transparent)}
+#tabs .wave svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px #b287ff9c)}
+
+#tabs .tab::before{content:none}
+#tabs .tab span{white-space:nowrap}
+body.calm #tabs .wave,body.calm #tabs .tab{transition:none}
+@media(prefers-reduced-motion:reduce){#tabs .wave,#tabs .tab{transition:none}}
+
+
+/* Final polish: scoped tokens and resilient home amounts. */
+body[data-art="mystic"][data-look="b"] .mystic-home {
+  --home-goal-surface:var(--card);--home-secondary:var(--muted);--home-gap:12px;
+  --home-track:#39343F;--home-card-radius:20px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .goal {background:var(--home-goal-surface);border-radius:var(--home-card-radius);}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total {
+  max-width:none;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a {
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation {padding-bottom:9px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar {overflow:hidden;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.bar span {min-width:0;flex-shrink:1;border-radius:0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two>div {
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4px;
+  min-height:24px;padding:3px 0;border:0;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-n {
+  min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {
+  min-width:0;max-width:100%;font-weight:500;text-align:right;white-space:normal;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;line-height:1.35;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk.fitted-segments {
+  mask-image:none;-webkit-mask-image:none;overflow:visible;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .trk.fitted-segments>div {display:none;}
+.segment-grid {display:grid;width:100%;gap:4px;}
+.goal-segment {display:block;position:relative;min-width:0;aspect-ratio:1;background:var(--home-track,#39343F);overflow:hidden;}
+.goal-segment>span {display:block;height:100%;background:var(--goal-ink,var(--accent));}
+body[data-art="mystic"][data-look="b"] .tab svg {vertical-align:middle;align-self:center;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row {height:auto;min-height:40px;padding-right:35px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row .lbl {min-width:0;white-space:normal;line-height:1.3;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .curctl {flex:none;}
+body[data-art="mystic"][data-look="b"] .tab>span {overflow-wrap:anywhere;line-height:1.3;}
+/* Accounts reference: retain the original summary card; currency joins its caption. */
+body[data-art="mystic"][data-look="b"] .accounts-overview {
+  position:relative;overflow:visible;padding:12px 14px 14px;
+  border:1px solid #78508B;background:linear-gradient(115deg,#382241,#23172E);
+  border-radius:18px;box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview::after {display:none;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading {
+  position:relative;z-index:10;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:29px;
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .pl-n {font-size:13px;color:#D3C3DF;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .curctl {position:relative;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn {height:29px;min-height:29px;padding:0 5px;border:0;background:none;color:#F6EFFC;gap:6px;font-size:15px;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn svg {width:14px;height:14px;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .menu {top:32px;left:0;right:auto;background:#2A1D38;opacity:1;}
+.accounts-overview .total.sm {font-size:34px;line-height:1.2;margin-top:2px;}
+body[data-art="mystic"][data-look="b"] .accounts-overview>.sub {margin-top:7px;font-size:12px;color:#D3C3DF;}
+/* Accounts surfaces without a doubled outline or inset highlight. */
+body[data-art="mystic"][data-look="b"] .mystic-accounts .accounts-overview,
+body[data-art="mystic"][data-look="b"] .mystic-accounts .acc {
+  border:0;box-shadow:none;outline:0;
+}
+body[data-art="mystic"][data-look="b"] .mystic-accounts .acc:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+/* Accounts add action: retain geometry; use the active theme's tokens. */
+body[data-shell="compact"][data-art="mystic"] .add-account-button {
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--soft);
+  background:color-mix(in srgb,var(--card) 88%,var(--accent));
+  border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+  color:var(--accent);box-shadow:none;
+}
+body[data-shell="compact"][data-art="mystic"] .add-account-button svg {
+  width:18px;height:18px;flex:none;color:inherit;filter:none;
+}
+/* Subtle interaction feedback without changing button geometry. */
+body[data-shell="compact"][data-art="mystic"] .add-account-button {
+  transition:background-color 180ms ease,border-color 180ms ease;
+}
+@media(hover:hover){
+  body[data-shell="compact"][data-art="mystic"] .add-account-button:hover {
+    background:color-mix(in srgb,var(--card) 79%,var(--accent));
+    border-color:color-mix(in srgb,var(--accent) 65%,var(--line));
+  }
+}
+body[data-shell="compact"][data-art="mystic"] .add-account-button:active {
+  background:color-mix(in srgb,var(--card) 72%,var(--accent));
+  border-color:var(--accent);
+}
+body[data-shell="compact"][data-art="mystic"] .add-account-button:focus-visible {
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-shell="compact"][data-art="mystic"] .add-account-button {transition:none;}
+}
+
+/* Center the capital and keep both controls clear of the amount. */
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero {
+  min-height:0;
+  padding:16px 14px 19px;
+  margin-bottom:0;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0,#393263 0,transparent 85%),#171725;
+  border:1px solid #34314a;
+  border-radius:21px;
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row {
+  justify-content:center;
+  min-height:44px;
+  padding:0 30px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .lbl {color:#d4cee6;font-size:13px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .cur-btn {min-height:44px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero :is(.total,.sub) {width:100%;max-width:none;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total {
+  font-size:clamp(36px,11vw,52px);
+  font-weight:600;
+  letter-spacing:-.055em;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.sm {font-size:clamp(32px,9.8vw,46px);}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.xs {font-size:clamp(27px,8.5vw,40px);}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation,
+body[data-art="mystic"][data-look="b"] .mystic-accounts .accounts-overview {
+  background:var(--card);
+  border-color:var(--line);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.hidden-balance-caption {max-width:none;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two {
+  background:var(--card);
+  border-color:var(--line);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div+div {
+  grid-template-columns:20px minmax(0,1fr);
+  column-gap:5px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-fund-icon {
+  width:20px;height:20px;background:none;color:#66dcc7;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-fund-icon svg {width:18px;height:18px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds>.two>div+div .mystic-fund-icon {color:var(--accent);}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a {grid-column:1/-1;}
+
+/* The overview is one surface with a shared toolbar. */
+.hamzi-overview {
+  min-width:0;
+  padding:8px 12px 12px;
+  border:1px solid #303044;
+  border-radius:21px;
+  background:radial-gradient(ellipse 95% 55% at 50% 0,#292446,transparent),#171725;
+}
+.hamzi-overview-tools {display:flex;align-items:center;flex:none;gap:0;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .balance-eye {
+  position:relative;inset:auto;background:none;color:#d3cbe5;--icon-stroke:#d3cbe5;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .balance-eye::before {display:none;}
+.hamzi-overview-tools .cur-btn {min-height:44px;min-width:44px;justify-content:center;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview :is(.mystic-hero,.mystic-funds,.mystic-allocation) {
+  margin:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding:0 0 12px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {
+  justify-content:space-between;
+  min-height:44px;
+  padding:0;
+  margin:0;
+  gap:6px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-funds {padding:0 0 12px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-funds>.two {background:#ffffff06;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-allocation {padding:0 2px;}
+
+/* Shared type scale: detail, body, title and capital. */
+body[data-art="mystic"][data-look="b"] {
+  --hamzi-detail-size:12px;
+  --hamzi-body-size:14px;
+  --hamzi-title-size:16px;
+  --hamzi-capital-size:44px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total:is(.sm,.xs) {
+  font-size:var(--hamzi-capital-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total.hidden-balance-caption {
+  font-size:var(--hamzi-title-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .hero-row .lbl,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-n),
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .cur-btn {
+  font-size:var(--hamzi-body-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a.sm {
+  font-size:var(--hamzi-body-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .sub,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .two>div .pl-n,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .two>div+div .pl-n,
+body[data-art="mystic"][data-look="b"] #view .goal :is(.g-bot,.g-bot .when,.g-name small),
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading>span,
+body[data-art="mystic"][data-look="b"] #tabs .tab {
+  font-size:var(--hamzi-detail-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a,
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a.sm,
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading h2,
+body[data-art="mystic"][data-look="b"] #view .goal .g-name b {
+  font-size:var(--hamzi-title-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading {
+  margin:4px 0 0;
+  padding-inline:12px;
+  min-width:0;
+  align-items:baseline;
+  gap:8px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading>span {text-align:right;}
+body[data-art="mystic"][data-look="b"] #view .goal {padding:11px 12px;border-radius:16px;}
+body[data-art="mystic"][data-look="b"] .mystic-home>.goal+.goal {margin-top:0;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-top {
+  grid-template-columns:34px minmax(0,1fr) auto;
+  column-gap:8px;
+}
+body[data-art="mystic"][data-look="b"] #view .goal .g-ico {width:34px;height:34px;border-radius:10px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-ico svg {width:21px;height:21px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-name small {margin-top:2px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-pct {font-size:var(--hamzi-body-size);}
+body[data-art="mystic"][data-look="b"] #view .goal .trk {margin-top:7px;}
+body[data-art="mystic"][data-look="b"] #view .goal .g-bot {margin-top:6px;gap:4px 8px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two>div {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:2px 4px;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-n) {overflow-wrap:normal;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {margin:0 0 0 auto;}
+@media(max-width:370px) {
+  body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-a.sm,.pl-n) {
+    font-size:var(--hamzi-detail-size);
+  }
+}
+
+/* Balance actions share the update row and retain 44px touch targets. */
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.lbl {
+  display:block;
+  margin-top:2px;
+  font-size:var(--hamzi-body-size);
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero .sub {
+  min-width:0;
+  width:auto;
+  margin:0;
+  text-align:left;
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading h2 {
+  color:#c4b8d9;
+  font-weight:500;
+}
+
+/* Match the glass bar to the same graphite and lavender palette. */
+body[data-art="mystic"][data-look="b"] #tabs {
+  border-color:#a697dd30;
+  background:linear-gradient(160deg,#b4a3ef0b,transparent 55%),#171822e8;
+  box-shadow:inset 0 1px 1px #e0d7ff18,inset 0 -1px 3px #c5b4ff15,0 5px 18px #0005;
+}
+body[data-art="mystic"][data-look="b"] #tabs .tab {color:#bdb8cb;}
+body[data-art="mystic"][data-look="b"] #tabs .tab[aria-current] {filter:none;}
+body[data-art="mystic"][data-look="b"] #tabs .tab[aria-current] :is(svg,span) {color:#c2adfa;}
+body[data-art="mystic"][data-look="b"] #tabs .wave {
+  background:radial-gradient(ellipse 66% 72% at 50% 100%,#a384f62c,transparent);
+}
+body[data-art="mystic"][data-look="b"] #tabs .wave svg {filter:drop-shadow(0 0 2px #ab8af565);}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .curctl:not(.picker-up) .menu {
+  top:100%;
+}
+
+/* Shared graphite palette across tabs and their detail screens. */
+body[data-art="mystic"][data-look="b"] {
+  --summary-glass:radial-gradient(ellipse 95% 55% at 50% 0,#292446,transparent),#171725;
+  --section-ink:#c4b8d9;
+}
+body[data-art="mystic"][data-look="b"] #view {
+  padding-inline:16px;
+  gap:10px;
+}
+body[data-art="mystic"][data-look="b"] #view :is(.hamzi-overview,.accounts-overview,.mystic-goal-summary) {
+  background:var(--summary-glass);
+  border:1px solid #303044;
+  box-shadow:none;
+  border-radius:21px;
+}
+body[data-art="mystic"][data-look="b"] :is(.acc,.goal,.list,.card,.pv,.chart):not(.accounts-overview,.mystic-goal-summary,.mystic-funds,.mystic-allocation) {
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:none;
+  border-radius:16px;
+}
+body[data-art="mystic"][data-look="b"] :is(.back,.iconbtn,.second,.ghost,.opt,.inp,.look,.pill,.menu,.seg,.movement-picker>summary,.qa button) {
+  background:var(--card);
+  border-color:var(--line);
+  color:var(--ink);
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] :is(.pill,.look,.seg button,.opt)[aria-pressed="true"] {
+  background:var(--sel);
+  border-color:var(--accent);
+  color:var(--ink);
+}
+body[data-art="mystic"][data-look="b"] .primary {
+  background:var(--accent);
+  border-color:transparent;
+  color:var(--on-accent);
+  box-shadow:none;
+}
+body[data-art="mystic"][data-look="b"] .cc {background:var(--soft);border-color:var(--line);color:var(--ink);}
+body[data-art="mystic"][data-look="b"] :is(.acc-ico,.g-ico) {border-color:transparent;box-shadow:none;}
+body[data-art="mystic"][data-look="b"] :is(.acc-ico,.g-ico) svg {filter:none;}
+body[data-art="mystic"][data-look="b"] :is(.head,.hdr) h1,
+body[data-art="mystic"][data-look="b"] .sec h2 {
+  font-size:var(--hamzi-title-size);
+  font-weight:600;
+  letter-spacing:normal;
+  color:var(--section-ink);
+}
+body[data-art="mystic"][data-look="b"] .sec {margin:4px 0 0;padding-inline:12px;}
+body[data-art="mystic"][data-look="b"] :is(.row,.legend,.opt,.form) small,
+body[data-art="mystic"][data-look="b"] :is(.note,.sub,.pl-n,.sec>span,.cc,.legend,.acc-n small,.badge),
+body[data-art="mystic"][data-look="b"] :is(.accounts-overview-heading,.mystic-goal-summary) .pl-n {
+  font-size:var(--hamzi-detail-size);
+}
+body[data-art="mystic"][data-look="b"] :is(.note,.sub,.pl-n,.acc-n small) {color:var(--muted);}
+body[data-art="mystic"][data-look="b"] :is(.row,.opt,.look,.pill,.second,.primary,.ghost,.seg button,.pv .r2,.cur-btn,.menu button) {
+  font-size:var(--hamzi-body-size);
+}
+body[data-art="mystic"][data-look="b"] :is(.acc-n b,.acc-t,.mystic-goal-summary .big-a,.mystic-goal-summary .big-a.sm) {
+  font-size:var(--hamzi-title-size);
+}
+body[data-art="mystic"][data-look="b"] .mystic-goal-summary .big-a {white-space:normal;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading {justify-content:space-between;}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .cur-btn {
+  height:44px;
+  min-height:44px;
+  min-width:44px;
+  justify-content:center;
+  font-size:var(--hamzi-body-size);
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview-heading .curctl:not(.picker-up) .menu {
+  top:100%;
+  left:auto;
+  right:0;
+  background:var(--card);
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview .total.sm {
+  font-size:min(var(--hamzi-capital-size),11vw);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body[data-art="mystic"][data-look="b"] .accounts-overview>.sub {color:var(--muted);}
+body[data-art="mystic"][data-look="b"] .chart svg text {font-family:inherit;font-size:var(--hamzi-detail-size);}
+body[data-art="mystic"][data-look="b"] :is(.fld>label,.money-suffix) {font-size:var(--hamzi-body-size);}
+body[data-art="mystic"][data-look="b"] .pv .r2>b {flex:none;max-width:54%;overflow-wrap:anywhere;}
+
+/* The bottom tab already identifies this screen. Keep its heading for assistive technology. */
+.goals-toolbar {position:relative;justify-content:flex-end;}
+.goals-page-title {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+/* Shared, sticky controls for the five main tabs. */
+.hamzi-header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:space-between;
+  min-height:48px;
+  gap:8px;
+  background:var(--bg);
+}
+.hamzi-wordmark {display:flex;align-items:center;gap:7px;font-size:20px;font-weight:600;letter-spacing:-.045em;}
+.hamzi-wordmark img {object-fit:contain;flex:none;}
+body[data-art="mystic"][data-look="b"] .hamzi-header .balance-eye {
+  position:relative;
+  inset:auto;
+  flex:none;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:none;
+  color:var(--muted);
+  --icon-stroke:currentColor;
+}
+body[data-art="mystic"][data-look="b"] .hamzi-header .balance-eye::before {display:none;}
+body[data-art="mystic"][data-look="b"] .hamzi-header .balance-eye svg {width:18px;height:18px;vertical-align:middle;}
+body[data-art="mystic"][data-look="b"] .hamzi-header .cur-btn {padding-inline:6px 9px;}
+body[data-art="mystic"][data-look="b"] .hamzi-header .curctl .menu {background:var(--card);border-color:var(--line);}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {justify-content:center;min-height:24px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding-top:8px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero>.sub {margin-top:3px;text-align:center;}
+.home-account {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2px 6px;
+  flex-wrap:wrap;
+  min-width:0;
+  min-height:44px;
+  padding:3px 0;
+  border:0;
+  border-radius:6px;
+  background:none;
+  text-align:left;
+}
+.home-account .pl-a {margin:0 0 0 auto;font-variant-numeric:tabular-nums;}
+body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation>.two {gap:0 10px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-n {overflow-wrap:anywhere;}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {margin:0 0 0 auto;}
+#view.balances-hidden :is(.chart,.trk,.hamzi-overview .bar,.hamzi-overview .warn,[data-form="expense-plan"]) {visibility:hidden;}
+body[data-art="mystic"][data-look="b"] #view:has(.hamzi-header) {
+  padding-top:calc(env(safe-area-inset-top,0px) + 10px);
+}
+.hamzi-header {
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  box-shadow:0 calc(-10px - env(safe-area-inset-top,0px)) 0 var(--bg);
+}
+body[data-art="mystic"][data-look="b"] #view.balances-hidden .total {
+  font-size:var(--hamzi-title-size);
+}
+@media(max-width:370px) {
+  body[data-art="mystic"][data-look="b"] .mystic-home .home-account {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+  }
+  body[data-art="mystic"][data-look="b"] .mystic-home .home-account .pl-a {justify-self:end;}
+}
+
+/* Slide away on scroll down without changing the scroll layout. */
+.hamzi-header {transition:transform 180ms ease-out;}
+.hamzi-header.header-slid-away {
+  transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - env(safe-area-inset-top,0px) - 24px));
+  pointer-events:none;
+}
+body.calm .hamzi-header {transition:none;}
+@media(prefers-reduced-motion:reduce) {
+  .hamzi-header {transition:none;}
+}
