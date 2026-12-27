@@ -357,9 +357,7 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-funds .big-a {grid-c
   border-radius:21px;
   background:radial-gradient(ellipse 95% 55% at 50% 0,#292446,transparent),#171725;
 }
-.hamzi-overview-header,.hamzi-overview-tools {display:flex;align-items:center;}
-.hamzi-overview-header {position:relative;z-index:25;justify-content:flex-end;}
-.hamzi-overview-tools {gap:2px;}
+.hamzi-overview-tools {display:flex;align-items:center;flex:none;gap:0;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .balance-eye {
   position:relative;inset:auto;background:none;color:#d3cbe5;--icon-stroke:#d3cbe5;
 }
@@ -371,11 +369,13 @@ body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview :is(.mystic-
   border:0;
   box-shadow:none;
 }
-body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding:13px 0 16px;}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding:0 0 12px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row {
-  min-height:0;
+  justify-content:space-between;
+  min-height:44px;
   padding:0;
-  margin:0 0 5px;
+  margin:0;
+  gap:6px;
 }
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-funds {padding:0 0 12px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-funds>.two {background:#ffffff06;}
@@ -388,7 +388,6 @@ body[data-art="mystic"][data-look="b"] {
   --home-title-size:16px;
   --home-capital-size:44px;
 }
-body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero {padding-top:2px;}
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total,
 body[data-art="mystic"][data-look="b"] .mystic-home .mystic-hero .total:is(.sm,.xs) {
   font-size:var(--home-capital-size);
@@ -451,4 +450,35 @@ body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation .pl-a {ma
   body[data-art="mystic"][data-look="b"] .mystic-home .mystic-allocation :is(.pl-a,.pl-a.sm,.pl-n) {
     font-size:var(--home-detail-size);
   }
+}
+
+/* Balance actions share the caption's row. Keep the 44px touch targets. */
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .hero-row .lbl {
+  color:var(--muted);
+  text-align:left;
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview .mystic-hero .sub {
+  margin-top:2px;
+  color:var(--muted);
+}
+body[data-art="mystic"][data-look="b"] .mystic-home .home-goals-heading h2 {
+  color:#c4b8d9;
+  font-weight:500;
+}
+
+/* Match the glass bar to the same graphite and lavender palette. */
+body[data-art="mystic"][data-look="b"] #tabs {
+  border-color:#a697dd30;
+  background:linear-gradient(160deg,#b4a3ef0b,transparent 55%),#171822e8;
+  box-shadow:inset 0 1px 1px #e0d7ff18,inset 0 -1px 3px #c5b4ff15,0 5px 18px #0005;
+}
+body[data-art="mystic"][data-look="b"] #tabs .tab {color:#bdb8cb;}
+body[data-art="mystic"][data-look="b"] #tabs .tab[aria-current] {filter:none;}
+body[data-art="mystic"][data-look="b"] #tabs .tab[aria-current] :is(svg,span) {color:#c2adfa;}
+body[data-art="mystic"][data-look="b"] #tabs .wave {
+  background:radial-gradient(ellipse 66% 72% at 50% 100%,#a384f62c,transparent);
+}
+body[data-art="mystic"][data-look="b"] #tabs .wave svg {filter:drop-shadow(0 0 2px #ab8af565);}
+body[data-art="mystic"][data-look="b"] .mystic-home .hamzi-overview-tools .curctl:not(.picker-up) .menu {
+  top:100%;
 }

@@ -125,8 +125,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'
     const dates=[...p.accounts.map(a=>a.checked),...p.history.filter(e=>!e.void&&!e.superseded&&balanceTypes.has(e.type)).map(e=>e.date)].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||''));
     const updated=dates.sort().at(-1);
     const line='<div class="sub">'+(updated?'Оновлено '+new Date(updated+'T12:00:00').toLocaleDateString('uk-UA'):'Ще немає оновлень')+'</div>';
-    const overviewHeader=withOverview?'<header class="hamzi-overview-header"><div class="hamzi-overview-tools">'+curCtl()+'</div></header>':'';
-    return overviewHeader+'<div><div class="hero-row"><span class="lbl">Загальний капітал</span>'+(withOverview?'':curCtl())+'</div><div class="total'+(text.length>13?' xs':text.length>10?' sm':'')+'">'+text+'</div>'+line+'</div>'+(p.goals.some(E.live)?fundsCard():'');
+    const currencyControl=withOverview?'<div class="hamzi-overview-tools">'+curCtl()+'</div>':curCtl();
+    return '<div><div class="hero-row"><span class="lbl">Загальний капітал</span>'+currencyControl+'</div><div class="total'+(text.length>13?' xs':text.length>10?' sm':'')+'">'+text+'</div>'+line+'</div>'+(p.goals.some(E.live)?fundsCard():'');
   }
   function renderAccountAppearance(value,size=24){
     if(value.symbolType==='emoji')return MoneyIcons.renderAppearance(value,size);
